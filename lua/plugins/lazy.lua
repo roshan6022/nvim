@@ -30,15 +30,22 @@ require("lazy").setup({
 
 -- File tree
 {
-	"nvim-tree/nvim-tree.lua",
-	version = "*",
-	lazy = false,
-	requries = {
-		"nvim-tree/nvim-web-devicons",
-	},
-	config = function()
-		require("nvim-tree").setup {}
-	end,
+  "nvim-tree/nvim-tree.lua",
+  version = "*",
+  lazy = false,
+  requires = {
+    "nvim-tree/nvim-web-devicons",
+  },
+  config = function()
+    require("nvim-tree").setup({
+      filters = {
+        dotfiles = false,     -- show files starting with .
+      },
+      git = {
+        ignore = false,       -- show files ignored by .gitignore (like .env)
+      },
+    })
+  end,
 },
 
 -- Comment Code
@@ -118,13 +125,14 @@ require("lazy").setup({
 
       cmp.setup({
         formatting = lsp_zero.cmp_format({details = true}),
-        mapping = cmp.mapping.preset.insert({
-          ['<C-Space>'] = cmp.mapping.complete(),
-          ['<C-u>'] = cmp.mapping.scroll_docs(-4),
-          ['<C-d>'] = cmp.mapping.scroll_docs(4),
-          ['<C-f>'] = cmp_action.luasnip_jump_forward(),
-          ['<C-b>'] = cmp_action.luasnip_jump_backward(),
-        })
+         mapping = cmp.mapping.preset.insert({
+        ['<C-Space>'] = cmp.mapping.complete(),               -- trigger completion manually
+        ['<CR>'] = cmp.mapping.confirm({ select = true }),    -- accept suggestion
+        ['<C-u>'] = cmp.mapping.scroll_docs(-4),             -- scroll docs up
+        ['<C-d>'] = cmp.mapping.scroll_docs(4),              -- scroll docs down
+        ['<C-f>'] = cmp_action.luasnip_jump_forward(),       -- snippet jump forward
+        ['<C-b>'] = cmp_action.luasnip_jump_backward(),      -- snippet jump backward
+    }),
       })
     end
   },
