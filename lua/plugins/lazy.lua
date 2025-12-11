@@ -158,7 +158,7 @@ require("lazy").setup({
     require('mason-lspconfig').setup({
       ensure_installed = {
         -- only install language servers you want
-        "typescript-language-server",  -- JavaScript/TypeScript
+        "ts_ls",  -- JavaScript/TypeScript
     
       },
       handlers = {
